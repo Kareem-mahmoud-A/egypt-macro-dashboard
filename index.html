@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macro ledger — Egypt &amp; MENA</title><style>
+:root{--paper:#F7F3E9;--panel:#FCFAF3;--rule:#D8CFBC;--ink:#2A2620;--muted:#8A8071;
+--green:#3F6B3A;--ochre:#C08A2E;--rust:#B4552D;--slate:#2E4A5E;--soft:#EFE9DA}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Carlito","Calibri","Segoe UI",system-ui,sans-serif;font-size:12px}
+.sheet{height:100vh;display:flex;flex-direction:column;padding:12px 16px 8px;gap:8px;overflow:hidden}
+.topbar{display:flex;align-items:flex-end;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:7px}
+.brand{display:flex;gap:9px;align-items:flex-start}
+.brand i{width:4px;height:34px;background:var(--green);display:block;margin-top:1px}
+.brand h1{font-family:"Caladea","Cambria",Georgia,serif;font-size:19px;margin:0;font-weight:700;letter-spacing:.01em;line-height:1.05}
+.brand h1 span{font-weight:400;color:var(--muted);font-size:17px}
+.brand p{margin:3px 0 0;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;gap:2px;margin-left:auto}
+.tab{border:1px solid var(--rule);background:transparent;color:var(--muted);font:inherit;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;cursor:pointer;border-radius:1px}
+.tab.on{background:#FCFAF3;color:var(--ink);border-color:#B9AE99;box-shadow:inset 0 -2px 0 var(--ink)}
+.chips{display:flex;gap:3px;margin-left:10px}
+.chip{border:1px solid var(--rule);background:transparent;color:var(--muted);font:inherit;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;cursor:pointer;border-radius:1px}
+.chip.on{background:var(--soft);color:var(--ink);border-color:#B9AE99}
+.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.plate{background:var(--panel);border:1px solid var(--rule);border-radius:2px;padding:9px 12px 8px;position:relative;overflow:hidden}
+.plate:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--green))}
+.plate .pl{font-size:8px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.plate .pl em{font-style:normal;border:1px solid var(--rule);padding:1px 4px;letter-spacing:.1em;color:#9C9282}
+.plate .pv{font-family:"Caladea","Cambria",Georgia,serif;font-size:30px;font-weight:700;line-height:1.05;margin-top:3px;letter-spacing:-.01em}
+.plate .pv small{font-family:"Carlito",sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-left:3px}
+.plate .ps{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.plate .ps b{color:var(--ink);font-weight:700;letter-spacing:.04em}
+.mid{display:grid;grid-template-columns:0.92fr 1.08fr;gap:8px;flex:1 1 0;min-height:0}
+.bot{display:grid;grid-template-columns:0.72fr 1.28fr;gap:8px;flex:0 0 232px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:2px;padding:8px 10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card h2{font-family:"Caladea",Georgia,serif;font-size:12.5px;margin:0 0 4px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;letter-spacing:.01em}
+.card h2 span{font-family:"Carlito",sans-serif;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.chart{flex:1 1 0;min-height:0;position:relative}
+.chart svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.lg{display:flex;gap:10px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.lg i{display:inline-block;width:8px;height:8px;margin-right:4px;vertical-align:-1px}
+table.ledger{width:100%;border-collapse:collapse;font-size:10.5px}
+.ledger th{font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:right;padding:3px 4px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ledger th:first-child{text-align:left}
+.ledger td{padding:4px 4px;border-bottom:1px solid #E7DFCE;text-align:right;font-variant-numeric:tabular-nums}
+.ledger td:first-child{text-align:left;letter-spacing:.02em}
+.ledger tr:nth-child(even) td{background:#F6F1E4}
+.ledger .spark{width:96px;height:16px;position:relative}
+.ledger .spark svg{position:absolute;inset:0;width:100%;height:100%}
+.mini{display:inline-block;height:7px;background:var(--soft);width:52px;vertical-align:middle;position:relative}
+.mini b{position:absolute;left:0;top:0;bottom:0;background:var(--slate);display:block}
+.dots{letter-spacing:2px;font-size:8px}
+.foot{display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:#A79C89;padding-top:4px;border-top:1px solid var(--rule)}
+svg text{font-family:"Carlito",sans-serif;font-size:8.5px;fill:#8A8071}
+svg .ax{fill:#9C9282}svg .lab{fill:#3A342B;font-size:9px}
+svg .val{fill:#FCFAF3;font-size:9px;font-weight:700}
+svg .valin{fill:#FCFAF3;font-size:9px;font-weight:700}
+svg .wlab{fill:#3A342B;font-size:8.5px;font-weight:700}
+svg .grid line{stroke:#EAE2D1;stroke-width:1}
+svg .zero{stroke:#C9BDA6;stroke-width:1;stroke-dasharray:3 3}
+svg .ln{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+svg .dot{stroke:#FCFAF3;stroke-width:.8}
+@media (max-width:900px){
+ .sheet{height:auto;overflow:visible;padding:10px}
+ .topbar{flex-wrap:wrap;gap:8px}
+ .tabs,.chips{margin-left:0;flex-wrap:wrap}
+ .plates{grid-template-columns:1fr 1fr}
+ .mid,.bot{grid-template-columns:1fr;flex:none;align-items:start}
+ .chart{flex:0 0 auto;height:auto;min-height:150px}
+ .chart svg{position:static;width:100%;height:auto;display:block}
+ .bot{flex:none}
+ .ledger .spark{width:70px}
+ body{overflow:auto}
+}
+</style></head>
+<body><div class="sheet">
+ <div class="topbar">
+  <div class="brand"><i></i><div><h1>Macro Ledger <span>— Egypt &amp; MENA</span></h1>
+   <p>World Bank WDI · FY2000–FY2025 · Seven economies</p></div></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="plates" id="plates"></div>
+ <div class="mid">
+  <article class="card"><h2 id="tWf">Bridge</h2><div class="chart" id="cWf"></div></article>
+  <article class="card"><h2>Output mix<span>share of six-economy output</span></h2><div class="lg" id="lg"></div><div class="chart" id="cArea"></div></article>
+ </div>
+ <div class="bot">
+  <article class="card"><h2 id="tBar">Latest by country</h2><div class="chart" id="cBar"></div></article>
+  <article class="card"><h2>Country ledger<span>inline micro-charts</span></h2>
+   <div style="flex:1;min-height:0;overflow:hidden"><table class="ledger" id="tbl"></table></div>
+  </article>
+ </div>
+ <div class="foot"><span>World Bank Open Data — World Development Indicators · CC BY 4.0</span><span>Retrieved 28 Dec 2026</span></div>
+</div>
+<script>/* kit.js - dependency-free SVG chart primitives for the dashboard set */
+var K = (function () {
+  function fmt(n, d) {
+    if (n === null || n === undefined || isNaN(n)) return '\u2014';
+    d = d || 0;
+    var neg = n < 0, a = Math.abs(n), s;
+    if (a >= 1e9) s = (a / 1e9).toFixed(a >= 1e10 ? 0 : 1) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M';
+    else if (a >= 1e4) s = Math.round(a).toLocaleString('en-US');
+    else s = a.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (neg ? '\u2212' : '') + s;
+  }
+  function nice(min, max, count) {
+    count = count || 4;
+    if (min === max) { min -= 1; max += 1; }
+    var span = max - min, step = Math.pow(10, Math.floor(Math.log(span / count) / Math.LN10)), err = span / count / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step, ticks = [];
+    for (var v = lo; v <= hi + step / 2; v += step) ticks.push(Math.round(v * 1e6) / 1e6);
+    return { lo: lo, hi: hi, ticks: ticks };
+  }
+  function mount(el, draw) {
+    if (!el) return;
+    function paint() {
+      var w = el.clientWidth || 400, h = el.clientHeight || 200;
+      el.innerHTML = draw(w, h);
+    }
+    paint();
+    if (!el.__kbound) {
+      el.__kbound = true;
+      var t;
+      window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(paint, 120); });
+      if (window.ResizeObserver) {
+        var lw = el.clientWidth, lh = el.clientHeight;
+        new ResizeObserver(function () {
+          var w = el.clientWidth, h = el.clientHeight;
+          if (Math.abs(w - lw) > 3 || Math.abs(h - lh) > 3) { lw = w; lh = h; clearTimeout(t); t = setTimeout(paint, 60); }
+        }).observe(el);
+      }
+    }
+    el.__kpaint = paint;
+  }
+  function txt(x, y, s, cls, anchor) {
+    return '<text x="' + x + '" y="' + y + '" class="' + (cls || '') + '" text-anchor="' + (anchor || 'start') + '">' + s + '</text>';
+  }
+  function line(el, cfg) {
+    mount(el, function (w, h) {
+      var m = cfg.margin || { l: 46, r: 12, t: 10, b: 24 };
+      var iw = w - m.l - m.r, ih = h - m.t - m.b;
+      var all = [];
+      cfg.series.forEach(function (s) { s.values.forEach(function (v) { if (v !== null && !isNaN(v)) all.push(v); }); });
+      if (!all.length) return '<text x="10" y="20" class="empty">no data</text>';
+      var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+      if (cfg.zero !== false) { mn = Math.min(0, mn); mx = Math.max(0, mx); }
+      var sc = nice(mn, mx, 4), lo = sc.lo, hi = sc.hi;
+      var n = cfg.x.length;
+      var X = function (i) { return m.l + (n === 1 ? iw / 2 : i * iw / (n - 1)); };
+      var Y = function (v) { return m.t + ih - (v - lo) / (hi - lo) * ih; };
+      var out = '<g class="grid">';
+      sc.ticks.forEach(function (t) {
+        out += '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/>' +
+          txt(m.l - 7, Y(t) + 3, (cfg.yFmt || fmt)(t), 'ax', 'end');
+      });
+      out += '</g>';
+      var every = cfg.xEvery || Math.max(1, Math.ceil(n / 8));
+      cfg.x.forEach(function (lab, i) {
+        if (i % every === 0 && (n - 1 - i) >= every * 0.6) out += txt(X(i), m.t + ih + 15, lab, 'ax', 'middle');
+      });
+      if (lo < 0 && hi > 0) out += '<line class="zero" x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+      cfg.series.forEach(function (s, si) {
+        var d = '', open = false, pts = [];
+        s.values.forEach(function (v, i) {
+          if (v === null || isNaN(v)) { open = false; return; }
+          d += (open ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1);
+          open = true; pts.push([X(i), Y(v), v, i]);
+        });
+        out += '<path class="ln" d="' + d + '" style="stroke:' + s.color + ';stroke-dasharray:' + (s.dash || 'none') + '"/>';
+        if (cfg.dots !== false) pts.forEach(function (p) {
+          out += '<circle class="dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (cfg.dotR || 2.6) + '" style="fill:' + s.color + '"><title>' + s.name + ' \u00b7 ' + cfg.x[p[3]] + ' \u00b7 ' + (cfg.yFmt || fmt)(p[2]) + '</title></circle>';
+        });
+        if (cfg.endLabel !== false) {
+          var last = null; for (var i = s.values.length - 1; i >= 0; i--) { if (s.values[i] !== null && !isNaN(s.values[i])) { last = i; break; } }
+          if (last !== null) out += txt(Math.min(X(last) + 5, w - m.r + 2), Y(s.values[last]) + 3, s.name, 'endlab', 'start');
+        }
+      });
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '">' + out + '</svg>';
+    });
+  }
+  function bars(el, cfg) {
+    mount(el, function (w, h) {
+      var rows = cfg.rows.slice();
+      var m = cfg.margin || { l: 46, r: 12, t: 8, b: 22 };
+      var horiz = cfg.horizontal !== false;
+      var iw = w - m.l - m.r, ih = h - m.t - m.b;
+      if (!rows.length) return '<text x="10" y="20" class="empty">no rows</text>';
+      var vals = rows.map(function (r) { return r.value; });
+      var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+      var lo = cfg.zero === false ? mn : Math.min(0, mn);
+      var sc = nice(lo, Math.max(mx, lo + 1e-9), 4);
+      var out = '<g class="grid">';
+      var V = function (v) { return cfg.zero === false ? (v - sc.lo) / (sc.hi - sc.lo) : (v - Math.min(0, sc.lo)) / (Math.max(0, sc.hi) - Math.min(0, sc.lo)); };
+      if (horiz) {
+        var bh = Math.min(cfg.barMax || 26, ih / rows.length * 0.62);
+        rows.forEach(function (r, i) {
+          var y = m.t + i * (ih / rows.length) + (ih / rows.length - bh) / 2;
+          var x0 = m.l, wd = Math.max(1, V(r.value) * iw);
+          out += '<rect class="bar" x="' + x0 + '" y="' + y + '" width="' + wd + '" height="' + bh + '" style="fill:' + (r.color || 'var(--accent)') + '" rx="' + (cfg.rx === undefined ? 1 : cfg.rx) + '"><title>' + r.label + ' \u00b7 ' + (cfg.valueFmt || fmt)(r.value) + '</title></rect>' +
+            txt(m.l - 8, y + bh / 2 + 3.5, r.label.length > (cfg.labelMax || 18) ? r.label.slice(0, (cfg.labelMax || 18) - 1) + '\u2026' : r.label, 'lab', 'end') +
+            (cfg.inside && wd > 30 ? txt(x0 + wd - 7, y + bh / 2 + 3.5, (cfg.valueFmt || fmt)(r.value), 'valin', 'end')
+                                   : txt(Math.min(x0 + wd + 6, w - 4), y + bh / 2 + 3.5, (cfg.valueFmt || fmt)(r.value), 'val', 'start'));
+        });
+      } else {
+        var bw = Math.min(cfg.barMax || 40, iw / rows.length * 0.6);
+        var Y = function (v) { return m.t + ih - V(v) * ih; };
+        sc.ticks.forEach(function (t) {
+          out += '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/>' + txt(m.l - 7, Y(t) + 3, (cfg.valueFmt || fmt)(t), 'ax', 'end');
+        });
+        rows.forEach(function (r, i) {
+          var x = m.l + i * (iw / rows.length) + (iw / rows.length - bw) / 2;
+          var y = Y(Math.max(r.value, 0)), hh = Math.abs(Y(r.value) - Y(0));
+          out += '<rect class="bar" x="' + x + '" y="' + y + '" width="' + bw + '" height="' + Math.max(1, hh) + '" style="fill:' + (r.color || 'var(--accent)') + '" rx="' + (cfg.rx === undefined ? 1 : cfg.rx) + '"><title>' + r.label + ' \u00b7 ' + (cfg.valueFmt || fmt)(r.value) + '</title></rect>' +
+            txt(x + bw / 2, m.t + ih + 15, r.label, 'lab', 'middle');
+        });
+      }
+      out += '</g>';
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '">' + out + '</svg>';
+    });
+  }
+  function scatter(el, cfg) {
+    mount(el, function (w, h) {
+      var m = cfg.margin || { l: 48, r: 14, t: 18, b: 30 };
+      var iw = w - m.l - m.r, ih = h - m.t - m.b;
+      var pts = cfg.points.filter(function (p) { return p.x !== null && p.y !== null && !isNaN(p.x) && !isNaN(p.y); });
+      if (!pts.length) return '<text x="10" y="20" class="empty">no data</text>';
+      var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; });
+      var sx = nice(Math.min.apply(null, xs), Math.max.apply(null, xs), 4);
+      var sy = nice(Math.min.apply(null, ys), Math.max.apply(null, ys), 4);
+      var X = function (v) { return m.l + (v - sx.lo) / (sx.hi - sx.lo) * iw; };
+      var Y = function (v) { return m.t + ih - (v - sy.lo) / (sy.hi - sy.lo) * ih; };
+      var out = '<g class="grid">';
+      sx.ticks.forEach(function (t) { out += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + m.t + '" y2="' + (m.t + ih) + '"/>' + txt(X(t), m.t + ih + 15, (cfg.xFmt || fmt)(t), 'ax', 'middle'); });
+      sy.ticks.forEach(function (t) { out += '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/>' + txt(m.l - 7, Y(t) + 3, (cfg.yFmt || fmt)(t), 'ax', 'end'); });
+      out += '</g>';
+      if (sx.lo < 0 && sx.hi > 0) out += '<line class="zero" x1="' + X(0) + '" x2="' + X(0) + '" y1="' + m.t + '" y2="' + (m.t + ih) + '"/>';
+      if (sy.lo < 0 && sy.hi > 0) out += '<line class="zero" x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>';
+      pts.forEach(function (p, pi) {
+        out += '<circle class="pt" cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + (p.r || 4.5) + '" style="fill:' + (p.color || 'var(--accent)') + '"><title>' + p.label + ' \u00b7 ' + (cfg.xFmt || fmt)(p.x) + ' / ' + (cfg.yFmt || fmt)(p.y) + '</title></circle>';
+        if (cfg.label !== false) out += txt(X(p.x) + 7, Y(p.y) + (pi % 2 ? 9 : -3), p.label, 'ptlab', 'start');
+      });
+      if (cfg.xLabel) out += txt(m.l + iw, h - 2, cfg.xLabel, 'axlab', 'end');
+      if (cfg.yLabel) out += txt(m.l, m.t - 6, cfg.yLabel, 'axlab', 'start');
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '">' + out + '</svg>';
+    });
+  }
+
+  /* ---------- colour helpers ---------- */
+  function hex2rgb(h){ h=h.replace('#',''); if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+  function mix(a,b,t){ var A=hex2rgb(a),B=hex2rgb(b);
+    return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')'; }
+  function ramp(cols,t){ // cols = [c0,c1,c2] stops
+    if(t<=0) return cols[0]; if(t>=1) return cols[cols.length-1];
+    var seg=(cols.length-1), i=Math.min(seg-1,Math.floor(t*seg)), f=t*seg-i;
+    return mix(cols[i],cols[i+1],f);
+  }
+  function scaleFn(cfg,lo,hi){
+    var cols=cfg.colors||['#F2EAE2','#7E1F2D'];
+    if(cfg.scale==='div'){
+      var mid=cfg.mid||0, m=Math.max(Math.abs(lo-mid),Math.abs(hi-mid))||1;
+      return function(v){ var t=(v-mid)/m; return ramp(['#B9485A','#F5EFE9','#2F6F5E'],(t+1)/2); };
+    }
+    return function(v){ return ramp(cols,(v-lo)/((hi-lo)||1)); };
+  }
+
+  /* ---------- heatmap ---------- */
+  function heatmap(el,cfg){
+    mount(el,function(w,h){
+      var rows=cfg.rows, cols=cfg.cols, vals=cfg.values;
+      var m={l:cfg.labelW||76,r:8,t:6,b:cfg.legend===false?10:44};
+      var iw=w-m.l-m.r, ih=h-m.t-m.b;
+      var cw=iw/cols.length, ch=ih/rows.length;
+      var flat=[]; vals.forEach(function(r){ r.forEach(function(v){ if(v!==null&&v!==undefined&&!isNaN(v)) flat.push(v); }); });
+      if(!flat.length) return '<text x="10" y="20">no data</text>';
+      var lo=Math.min.apply(null,flat), hi=Math.max.apply(null,flat);
+      if(cfg.lo!==undefined) lo=cfg.lo; if(cfg.hi!==undefined) hi=cfg.hi;
+      var col=scaleFn(cfg,lo,hi), out='';
+      var every=Math.max(1,Math.ceil(cols.length/9));
+      cols.forEach(function(c,i){ if(i%every===0&&(cols.length-1-i)>=every*0.6) out+=txt(m.l+i*cw+cw/2,m.t+ih+13,c,'ax','middle'); });
+      rows.forEach(function(r,ri){
+        out+=txt(m.l-6,m.t+ri*ch+ch/2+3.2,r,'lab','end');
+        cols.forEach(function(c,ci){
+          var v=vals[ri][ci];
+          var x=m.l+ci*cw, y=m.t+ri*ch;
+          if(v===null||v===undefined||isNaN(v)){ out+='<rect x="'+(x+0.6)+'" y="'+(y+0.6)+'" width="'+(cw-1.2)+'" height="'+(ch-1.2)+'" fill="#EFE9E2" rx="1"/>'; return; }
+          out+='<rect x="'+(x+0.6)+'" y="'+(y+0.6)+'" width="'+(cw-1.2)+'" height="'+(ch-1.2)+'" fill="'+col(v)+'" rx="1"><title>'+r+' \u00b7 '+c+' \u00b7 '+(cfg.fmt||fmt)(v)+'</title></rect>';
+        });
+      });
+      if(cfg.legend!==false){
+        var lw=110, lx=w-m.r-lw-46, ly=h-16, steps=24, gg='';
+        for(var i=0;i<steps;i++){ gg+='<rect x="'+(lx+i*lw/steps)+'" y="'+ly+'" width="'+(lw/steps+0.5)+'" height="6" fill="'+col(lo+(hi-lo)*i/(steps-1))+'"/>'; }
+        out+=gg+txt(lx-6,ly+6,(cfg.fmt||fmt)(lo),'ax','end')+txt(lx+lw+6,ly+6,(cfg.fmt||fmt)(hi),'ax','start');
+      }
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+
+  /* ---------- stacked area ---------- */
+  function stackedArea(el,cfg){
+    mount(el,function(w,h){
+      var m=cfg.margin||{l:46,r:10,t:10,b:24};
+      var iw=w-m.l-m.r, ih=h-m.t-m.b, n=cfg.x.length;
+      var totals=[]; for(var i=0;i<n;i++){ var t=0; cfg.series.forEach(function(s){ t+=(s.values[i]||0); }); totals.push(t); }
+      var mx=Math.max.apply(null,totals)||1, sc=nice(0,mx,4);
+      var X=function(i){ return m.l+(n===1?iw/2:i*iw/(n-1)); };
+      var Y=function(v){ return m.t+ih-v/sc.hi*ih; };
+      var out='<g class="grid">';
+      sc.ticks.forEach(function(t){ out+='<line x1="'+m.l+'" x2="'+(m.l+iw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/>'+txt(m.l-7,Y(t)+3,(cfg.yFmt||fmt)(t),'ax','end'); });
+      out+='</g>';
+      var every=cfg.xEvery||Math.max(1,Math.ceil(n/8));
+      cfg.x.forEach(function(lab,i){ if(i%every===0&&(n-1-i)>=every*0.6) out+=txt(X(i),m.t+ih+15,lab,'ax','middle'); });
+      var base=new Array(n).fill(0);
+      cfg.series.forEach(function(s){
+        var top=base.map(function(b,i){ return b+(s.values[i]||0); });
+        var d='';
+        for(var i=0;i<n;i++) d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(top[i]).toFixed(1);
+        for(var i=n-1;i>=0;i--) d+='L'+X(i).toFixed(1)+' '+Y(base[i]).toFixed(1);
+        d+='Z';
+        out+='<path d="'+d+'" fill="'+s.color+'" opacity="'+(cfg.opacity||0.92)+'" stroke="none"><title>'+s.name+'</title></path>';
+        base=top;
+      });
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+
+  /* ---------- donut ---------- */
+  function donut(el,cfg){
+    mount(el,function(w,h){
+      var rows=cfg.rows.slice(0,cfg.max||8), total=rows.reduce(function(a,r){return a+r.value;},0)||1;
+      var cx=w/2, cy=h/2, R=Math.min(w,h)/2-6, r0=R*(cfg.inner||0.58);
+      var a0=-Math.PI/2, out='';
+      rows.forEach(function(r){
+        var a1=a0+r.value/total*Math.PI*2, big=(a1-a0)>Math.PI?1:0;
+        var p0=[cx+R*Math.cos(a0),cy+R*Math.sin(a0)], p1=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)];
+        var q1=[cx+r0*Math.cos(a1),cy+r0*Math.sin(a1)], q0=[cx+r0*Math.cos(a0),cy+r0*Math.sin(a0)];
+        out+='<path d="M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+'A'+R+' '+R+' 0 '+big+' 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+q1[0].toFixed(1)+' '+q1[1].toFixed(1)+'A'+r0+' '+r0+' 0 '+big+' 0 '+q0[0].toFixed(1)+' '+q0[1].toFixed(1)+'Z" fill="'+r.color+'" stroke="#fff" stroke-width="1"><title>'+r.label+' \u00b7 '+(cfg.fmt||fmt)(r.value)+'</title></path>';
+        a0=a1;
+      });
+      if(cfg.center) out+='<text x="'+cx+'" y="'+(cy+2)+'" text-anchor="middle" class="dnum">'+cfg.center.big+'</text>'+
+        (cfg.center.small?'<text x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle" class="dlab">'+cfg.center.small+'</text>':'');
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+
+  /* ---------- treemap (squarified) ---------- */
+  function treemap(el,cfg){
+    mount(el,function(w,h){
+      var rows=cfg.rows.slice().sort(function(a,b){return b.value-a.value;}).slice(0,cfg.max||14);
+      var total=rows.reduce(function(a,r){return a+r.value;},0)||1;
+      var nodes=rows.map(function(r){ return {label:r.label,value:r.value,color:r.color}; });
+      var out='', x=0,y=0,ww=w,hh=h;
+      function worst(row,len){ var s=0,mx=0,mn=Infinity; row.forEach(function(n){ s+=n.value; mx=Math.max(mx,n.value); mn=Math.min(mn,n.value); });
+        var s2=s*s, l2=len*len; return Math.max(l2*mx/s2, s2/(l2*mn)); }
+      while(nodes.length){
+        var len=Math.min(ww,hh), row=[nodes[0]], i=1;
+        while(i<nodes.length){ var cur=row.slice(); cur.push(nodes[i]);
+          if(worst(cur,len)<=worst(row,len)) { row=cur; i++; } else break; }
+        var area=row.reduce(function(a,n){return a+n.value;},0)/total*(ww*hh);
+        var horiz=ww>=hh;
+        if(horiz){ var cw=area/hh, yy=y;
+          row.forEach(function(n){ var chh=hh*n.value/(area||1);
+            out+=cell(x,yy,cw,chh,n); yy+=chh; });
+          x+=cw; ww-=cw;
+        } else { var chh2=area/ww, xx=x;
+          row.forEach(function(n){ var cw2=ww*n.value/(area||1);
+            out+=cell(xx,y,cw2,chh2,n); xx+=cw2; });
+          y+=chh2; hh-=chh2; }
+        nodes=nodes.slice(row.length);
+        total=total-row.reduce(function(a,n){return a+n.value;},0);
+      }
+      function cell(cx,cy,cw,ch,n){
+        var show=cw>44&&ch>22;
+        return '<rect x="'+(cx+1)+'" y="'+(cy+1)+'" width="'+Math.max(0,cw-2)+'" height="'+Math.max(0,ch-2)+'" fill="'+n.color+'" rx="1"><title>'+n.label+' \u00b7 '+(cfg.fmt||fmt)(n.value)+'</title></rect>'+
+          (show?'<text x="'+(cx+5)+'" y="'+(cy+14)+'" class="tmlab">'+n.label+'</text>':'')+
+          (show&&ch>38?'<text x="'+(cx+5)+'" y="'+(cy+27)+'" class="tmval">'+(cfg.fmt||fmt)(n.value)+'</text>':'');
+      }
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+
+  /* ---------- map (pre-projected paths) ---------- */
+  function map(el,cfg){
+    mount(el,function(w,h){
+      var vb=cfg.viewBox||[0,0,1000,500];
+      var col=scaleFn(cfg,cfg.min,cfg.max), out='', hit=0;
+      Object.keys(cfg.paths).forEach(function(k){
+        var v=cfg.values[k];
+        var fill=(v===undefined||v===null)?(cfg.noData||'#E8E2DA'):col(v);
+        out+='<path d="'+cfg.paths[k]+'" fill="'+fill+'" stroke="#fff" stroke-width="0.5"><title>'+(cfg.names[k]||k)+(v===undefined||v===null?' \u00b7 no data':' \u00b7 '+(cfg.fmt||fmt)(v))+'</title></path>';
+      });
+      if(cfg.legend!==false){
+        var lw=130, lx=vb[0]+vb[2]-lw-10, ly=vb[1]+vb[3]-12, steps=24, gg='';
+        for(var i=0;i<steps;i++){ gg+='<rect x="'+(lx+i*lw/steps)+'" y="'+ly+'" width="'+(lw/steps+0.5)+'" height="6" fill="'+col(cfg.min+(cfg.max-cfg.min)*i/(steps-1))+'"/>'; }
+        out+=gg+txt(lx-6,ly+6,(cfg.fmt||fmt)(cfg.min),'ax','end')+txt(lx+lw+6,ly+6,(cfg.fmt||fmt)(cfg.max),'ax','start');
+      }
+      return '<svg viewBox="'+vb.join(' ')+'" preserveAspectRatio="xMidYMid meet">'+out+'</svg>';
+    });
+  }
+
+  /* ---------- bullet / gauge ---------- */
+  function bullet(el,cfg){
+    mount(el,function(w,h){
+      var rows=cfg.rows, out='';
+      var bh=Math.min(16,(h-4)/rows.length*0.55);
+      rows.forEach(function(r,i){
+        var y=(i+0.5)*(h/rows.length)-bh/2, bw=w-70;
+        var p=Math.max(0,Math.min(1,r.value/r.max));
+        var tp=r.target?Math.max(0,Math.min(1,r.target/r.max)):null;
+        out+='<rect x="0" y="'+y+'" width="'+bw+'" height="'+bh+'" fill="'+(r.track||'#EFE7E0')+'" rx="1"/>';
+        out+='<rect x="0" y="'+y+'" width="'+(bw*p).toFixed(1)+'" height="'+bh+'" fill="'+(r.color||'var(--accent)')+'" rx="1"><title>'+r.label+' \u00b7 '+(cfg.fmt||fmt)(r.value)+'</title></rect>';
+        if(tp!==null) out+='<rect x="'+(bw*tp-1).toFixed(1)+'" y="'+(y-3)+'" width="2" height="'+(bh+6)+'" fill="#221A1B"/>';
+        out+=txt(w-4,y+bh/2+3.5,(cfg.fmt||fmt)(r.value),'val','end');
+      });
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+
+  /* ---------- power-bi style: gauge, ring, sparkline ---------- */
+  function polar(cx,cy,r,a){ return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }
+  function arc(cx,cy,r,a0,a1){
+    var p0=polar(cx,cy,r,a0), p1=polar(cx,cy,r,a1), big=(a1-a0)>Math.PI?1:0;
+    return 'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+'A'+r+' '+r+' 0 '+big+' 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);
+  }
+  function gauge(el,cfg){
+    mount(el,function(w,h){
+      var cx=w/2, cy=h*0.58, R=Math.min(w/2-24, h*0.56), th=cfg.thickness||Math.max(10,R*0.17);
+      var A0=Math.PI*0.75, A1=Math.PI*2.25;
+      var t=Math.max(0,Math.min(1,(cfg.value-cfg.min)/((cfg.max-cfg.min)||1)));
+      var av=A0+(A1-A0)*t, out='';
+      out+='<path d="'+arc(cx,cy,R,A0,A1)+'" fill="none" stroke="'+(cfg.track||'#E7DCCB')+'" stroke-width="'+th+'" stroke-linecap="butt"/>';
+      out+='<path d="'+arc(cx,cy,R,A0,av)+'" fill="none" stroke="'+(cfg.color||'#B4552D')+'" stroke-width="'+th+'" stroke-linecap="butt"/>';
+      (cfg.ticks||[]).forEach(function(tv){
+        var tt=(tv-cfg.min)/((cfg.max-cfg.min)||1), a=A0+(A1-A0)*tt;
+        var p1=polar(cx,cy,R-th/2-3,a), p2=polar(cx,cy,R+th/2+3,a);
+        out+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="#B7A992" stroke-width="1"/>';
+        var pl=polar(cx,cy,R+th/2+16,a);
+        out+=txt(pl[0],pl[1]+3,(cfg.fmt||fmt)(tv),'ax','middle');
+      });
+      if(cfg.target!==undefined&&cfg.target!==null){
+        var tg=(cfg.target-cfg.min)/((cfg.max-cfg.min)||1), at=A0+(A1-A0)*tg;
+        var q1=polar(cx,cy,R-th/2-4,at), q2=polar(cx,cy,R+th/2+4,at);
+        out+='<line x1="'+q1[0].toFixed(1)+'" y1="'+q1[1].toFixed(1)+'" x2="'+q2[0].toFixed(1)+'" y2="'+q2[1].toFixed(1)+'" stroke="#241E1A" stroke-width="2"/>';
+      }
+      out+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" class="gnum">'+cfg.text+'</text>';
+      if(cfg.sub) out+='<text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" class="glab">'+cfg.sub+'</text>';
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+  function ring(el,cfg){
+    mount(el,function(w,h){
+      var cx=w/2, cy=h/2, R=Math.min(w,h)/2-6, th=cfg.thickness||Math.max(7,R*0.18);
+      var t=Math.max(0,Math.min(1,(cfg.value-(cfg.min||0))/(((cfg.max||100)-(cfg.min||0))||1)));
+      var A0=-Math.PI/2, A1=A0+Math.PI*2*t;
+      var out='';
+      out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+(cfg.track||'#E3D6C0')+'" stroke-width="'+th+'"/>';
+      if(t>0) out+='<path d="'+arc(cx,cy,R,A0,A1)+'" fill="none" stroke="'+(cfg.color||'#B4552D')+'" stroke-width="'+th+'" stroke-linecap="butt"/>';
+      out+='<text x="'+cx+'" y="'+(cy+(cfg.bigSize?cfg.bigSize*0.34:6))+'" text-anchor="middle" class="rnum" style="font-size:'+(cfg.bigSize||16)+'px">'+cfg.text+'</text>';
+      if(cfg.sub) out+='<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" class="rlab">'+cfg.sub+'</text>';
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+  function spark(el,cfg){
+    mount(el,function(w,h){
+      var vals=cfg.values.filter(function(v){ return v!==null&&v!==undefined&&!isNaN(v); });
+      if(vals.length<2) return '<svg viewBox="0 0 '+w+' '+h+'"></svg>';
+      var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals), n=cfg.values.length;
+      if(mn===mx){ mn-=1; mx+=1; }
+      var pad=3, X=function(i){ return pad+i*(w-2*pad)/(n-1); }, Y=function(v){ return h-pad-(v-mn)/(mx-mn)*(h-2*pad); };
+      var d='', open=false, last=null;
+      cfg.values.forEach(function(v,i){ if(v===null||v===undefined||isNaN(v)){ open=false; return; }
+        d+=(open?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1); open=true; last=[X(i),Y(v),v]; });
+      var out='<path d="'+d+'" fill="none" stroke="'+(cfg.color||'#B4552D')+'" stroke-width="'+(cfg.width||1.8)+'" stroke-linejoin="round"/>';
+      if(cfg.area!==false){ out+='<path d="'+d+'L'+X(n-1).toFixed(1)+' '+h+'L'+X(0).toFixed(1)+' '+h+'Z" fill="'+(cfg.color||'#B4552D')+'" opacity="0.10"/>'; }
+      if(last) out+='<circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="'+(cfg.dot||2.4)+'" fill="'+(cfg.color||'#B4552D')+'"/>';
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+
+  /* ---------- waterfall ---------- */
+  function waterfall(el,cfg){
+    mount(el,function(w,h){
+      var m=cfg.margin||{l:44,r:10,t:26,b:22};
+      var iw=w-m.l-m.r, ih=h-m.t-m.b, st=cfg.steps, run=0, bars=[];
+      st.forEach(function(s){
+        if(s.kind==='total'){ bars.push({label:s.label, a:0, b:s.value, kind:'total', v:s.value}); run=s.value; }
+        else { var a=run, b=run+s.value; bars.push({label:s.label, a:a, b:b, kind:'delta', v:s.value}); run=b; }
+      });
+      var all=[]; bars.forEach(function(x){ all.push(x.a); all.push(x.b); });
+      var rawMin=Math.min.apply(null,all), mx=Math.max.apply(null,all);
+      var sc=nice(Math.min(0,rawMin), mx, 4);
+      var Y=function(v){ return m.t+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih; };
+      var bw=Math.min(cfg.barMax||54, iw/bars.length*0.58);
+      var out='<g class="grid">';
+      sc.ticks.forEach(function(t){ out+='<line x1="'+m.l+'" x2="'+(m.l+iw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/>'+txt(m.l-7,Y(t)+3,(cfg.fmt||fmt)(t),'ax','end'); });
+      out+='</g>';
+      bars.forEach(function(x,i){
+        var cx=m.l+i*(iw/bars.length)+(iw/bars.length)/2, x0=cx-bw/2;
+        var y0=Y(Math.max(x.a,x.b)), y1=Y(Math.min(x.a,x.b));
+        var col = x.kind==='total' ? (cfg.totalColor||'#2E4A5E') : (x.v>=0 ? (cfg.up||'#3F6B3A') : (cfg.down||'#B4552D'));
+        out+='<rect x="'+x0.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,y1-y0).toFixed(1)+'" fill="'+col+'"><title>'+x.label+' \u00b7 '+(cfg.fmt||fmt)(x.v)+'</title></rect>';
+        var lab = (x.kind==='delta' ? (x.v>0?'+':'') : '') + (cfg.fmt||fmt)(x.v);
+        out+=txt(cx, y0-5, lab, 'wlab', 'middle');
+        out+=txt(cx, m.t+ih+14, x.label, 'ax', 'middle');
+        if(i<bars.length-1){ var nx=m.l+(i+1)*(iw/bars.length)+(iw/bars.length)/2-bw/2;
+          out+='<line x1="'+(x0+bw).toFixed(1)+'" x2="'+nx.toFixed(1)+'" y1="'+Y(x.b).toFixed(1)+'" y2="'+Y(x.b).toFixed(1)+'" stroke="#B9AE99" stroke-width="1" stroke-dasharray="2 3"/>'; }
+      });
+      return '<svg viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+    });
+  }
+  return { fmt: fmt, nice: nice, line: line, bars: bars, scatter: scatter, mount: mount, gauge: gauge, ring: ring, spark: spark, waterfall: waterfall,
+           heatmap: heatmap, stackedArea: stackedArea, donut: donut, treemap: treemap, map: map, bullet: bullet,
+           ramp: ramp, scaleFn: scaleFn };
+})();
+</script>
+<script>window.__DATA__={"years":[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"countries":[{"code":"EGY","name":"Egypt"},{"code":"MAR","name":"Morocco"},{"code":"TUR","name":"T\u00fcrkiye"},{"code":"SAU","name":"Saudi Arabia"},{"code":"JOR","name":"Jordan"},{"code":"ARE","name":"UAE"},{"code":"WLD","name":"World"}],"indicators":[{"code":"NY.GDP.MKTP.KD.ZG","name":"GDP growth","unit":"%","dp":1,"sub":"annual %","data":{"ARE":{"2025":6.234,"2024":6.561,"2023":4.301,"2022":7.515,"2021":4.553,"2020":-8.693,"2019":1.271,"2018":1.537,"2017":-1.061,"2016":5.658,"2015":7.088,"2014":4.633,"2013":4.918,"2012":4.683,"2011":6.737,"2010":1.603,"2009":-5.243,"2008":3.192,"2007":3.184,"2006":9.837,"2005":4.855,"2004":9.567,"2003":8.801,"2002":2.433,"2001":1.399,"2000":10.853},"EGY":{"2025":4.392,"2024":2.399,"2023":3.76,"2022":6.588,"2021":3.291,"2020":3.55,"2019":5.552,"2018":5.331,"2017":4.181,"2016":4.347,"2015":4.372,"2014":2.916,"2013":2.185,"2012":2.226,"2011":1.765,"2010":5.147,"2009":4.674,"2008":7.156,"2007":7.088,"2006":6.844,"2005":4.472,"2004":4.092,"2003":3.193,"2002":2.39,"2001":3.535,"2000":6.37},"JOR":{"2025":2.827,"2024":2.556,"2023":3.129,"2022":2.747,"2021":3.752,"2020":-1.153,"2019":1.856,"2018":1.854,"2017":2.508,"2016":2.112,"2015":2.523,"2014":3.323,"2013":2.723,"2012":2.405,"2011":2.907,"2010":2.638,"2009":5.117,"2008":7.22,"2007":8.176,"2006":8.093,"2005":8.147,"2004":8.567,"2003":4.162,"2002":5.784,"2001":5.27,"2000":4.246},"MAR":{"2025":4.859,"2024":4.363,"2023":3.79,"2022":1.813,"2021":8.155,"2020":-7.178,"2019":2.891,"2018":3.066,"2017":5.058,"2016":0.521,"2015":4.345,"2014":2.719,"2013":4.122,"2012":3.062,"2011":5.525,"2010":3.5,"2009":3.746,"2008":5.685,"2007":3.441,"2006":7.791,"2005":3.192,"2004":4.571,"2003":6.171,"2002":3.73,"2001":7.722,"2000":2.582},"SAU":{"2025":4.595,"2024":2.649,"2023":0.543,"2022":12.001,"2021":6.52,"2020":-3.805,"2019":1.652,"2018":3.227,"2017":1.182,"2016":1.704,"2015":4.655,"2014":4.025,"2013":2.946,"2012":5.762,"2011":11.759,"2010":5.04,"2009":-1.067,"2008":6.238,"2007":2.214,"2006":3.313,"2005":5.945,"2004":8.631,"2003":8.769,"2002":-0.688,"2001":0.345,"2000":4.718},"TUR":{"2025":3.737,"2024":3.476,"2023":5.045,"2022":5.441,"2021":11.811,"2020":1.803,"2019":1.302,"2018":3.468,"2017":7.826,"2016":3.324,"2015":5.806,"2014":4.601,"2013":8.488,"2012":4.808,"2011":10.98,"2010":8.542,"2009":-4.883,"2008":0.92,"2007":5.108,"2006":7.068,"2005":9.112,"2004":9.925,"2003":5.799,"2002":6.436,"2001":-5.459,"2000":6.985},"WLD":{"2025":2.949,"2024":2.983,"2023":2.86,"2022":3.458,"2021":6.495,"2020":-2.873,"2019":2.687,"2018":3.295,"2017":3.476,"2016":2.798,"2015":3.153,"2014":3.172,"2013":2.903,"2012":2.746,"2011":3.324,"2010":4.519,"2009":-1.33,"2008":2.088,"2007":4.432,"2006":4.488,"2005":4.062,"2004":4.48,"2003":3.085,"2002":2.324,"2001":2.027,"2000":4.554}}},{"code":"FP.CPI.TOTL.ZG","name":"Inflation","unit":"%","dp":1,"sub":"annual %","data":{"ARE":{"2025":1.251,"2024":1.663,"2023":1.627,"2022":5.291,"2021":0.18,"2020":-2.079,"2019":-1.931,"2018":3.069,"2017":1.967,"2016":1.617,"2015":4.07,"2014":2.346,"2013":1.101,"2012":0.662,"2011":0.877,"2010":0.878,"2009":1.562,"2008":12.25},"EGY":{"2025":14.074,"2024":28.271,"2023":33.885,"2022":13.896,"2021":5.214,"2020":5.045,"2019":9.153,"2018":14.401,"2017":29.507,"2016":13.814,"2015":10.37,"2014":10.07,"2013":9.47,"2012":7.112,"2011":10.065,"2010":11.265,"2009":11.763,"2008":18.317,"2007":9.319,"2006":7.645,"2005":4.869,"2004":11.271,"2003":4.508,"2002":2.737,"2001":2.27,"2000":2.684},"JOR":{"2025":1.766,"2024":1.557,"2023":2.085,"2022":4.229,"2021":1.346,"2020":0.333,"2019":0.762,"2018":4.462,"2017":3.324,"2016":-0.778,"2015":-0.877,"2014":2.899,"2013":4.825,"2012":4.515,"2011":4.162,"2010":4.846,"2009":-0.739,"2008":13.971,"2007":4.744,"2006":6.252,"2005":3.494,"2004":3.362,"2003":1.63,"2002":1.833,"2001":1.772,"2000":0.667},"MAR":{"2025":0.702,"2024":0.985,"2023":6.091,"2022":6.657,"2021":1.402,"2020":0.706,"2019":0.303,"2018":1.804,"2017":0.755,"2016":1.635,"2015":1.558,"2014":0.442,"2013":1.881,"2012":1.287,"2011":0.907,"2010":0.994,"2009":0.972,"2008":3.715,"2007":2.042,"2006":3.285,"2005":0.983,"2004":1.493,"2003":1.168,"2002":2.796,"2001":0.62,"2000":1.895},"SAU":{"2025":2.036,"2024":1.501,"2023":2.474,"2022":2.544,"2021":3.13,"2020":3.187,"2019":-2.037,"2018":2.473,"2017":-0.86,"2016":2.917,"2015":1.184,"2014":1.835,"2013":3.122,"2012":2.866,"2011":5.826,"2010":5.339,"2009":5.057,"2008":9.87,"2007":4.168,"2006":2.209,"2005":0.479,"2004":0.516,"2003":0.612,"2002":0.247,"2001":-1.121,"2000":-1.125},"TUR":{"2025":34.881,"2024":58.506,"2023":53.859,"2022":72.309,"2021":19.596,"2020":12.279,"2019":15.177,"2018":16.332,"2017":11.144,"2016":7.775,"2015":7.671,"2014":8.855,"2013":7.493,"2012":8.892,"2011":6.472,"2010":8.566,"2009":6.251,"2008":10.444,"2007":8.756,"2006":9.597,"2005":8.183,"2004":8.598,"2003":21.602,"2002":44.964,"2001":54.4,"2000":54.915},"WLD":{"2025":3.173,"2024":3.066,"2023":5.733,"2022":8.161,"2021":3.495,"2020":1.92,"2019":2.217,"2018":2.451,"2017":2.254,"2016":1.597,"2015":1.437,"2014":2.394,"2013":2.613,"2012":3.725,"2011":4.801,"2010":3.326,"2009":2.86,"2008":8.95,"2007":4.81,"2006":4.267,"2005":4.107,"2004":3.518,"2003":3.025,"2002":2.908,"2001":3.837,"2000":3.434}}},{"code":"SL.UEM.TOTL.ZS","name":"Unemployment","unit":"%","dp":1,"sub":"% of labour force","data":{"ARE":{"2025":2.174,"2024":2.16,"2023":2.151,"2022":2.872,"2021":3.105,"2020":4.294,"2019":2.331,"2018":2.236,"2017":2.462,"2016":1.64,"2015":1.793,"2014":1.999,"2013":2.125,"2012":2.323,"2011":2.587,"2010":2.798,"2009":2.932,"2008":2.818,"2007":2.934,"2006":2.964,"2005":3.12,"2004":2.965,"2003":2.903,"2002":2.659,"2001":2.443,"2000":2.25},"EGY":{"2025":6.781,"2024":6.817,"2023":6.753,"2022":6.546,"2021":7.441,"2020":7.974,"2019":7.851,"2018":9.855,"2017":11.767,"2016":12.45,"2015":13.052,"2014":13.105,"2013":13.154,"2012":12.597,"2011":11.849,"2010":8.757,"2009":9.087,"2008":8.517,"2007":8.8,"2006":10.49,"2005":11.049,"2004":10.32,"2003":10.91,"2002":10.01,"2001":9.26,"2000":8.98},"JOR":{"2025":16.535,"2024":16.693,"2023":16.62,"2022":18.2,"2021":19.837,"2020":19.213,"2019":16.801,"2018":18.257,"2017":18.12,"2016":15.275,"2015":13.075,"2014":11.9,"2013":12.6,"2012":12.2,"2011":12.9,"2010":12.5,"2009":12.9,"2008":12.7,"2007":13.1,"2006":14.0,"2005":14.8,"2004":14.626,"2003":14.5,"2002":15.3,"2001":14.7,"2000":13.7},"MAR":{"2025":9.0,"2024":9.103,"2023":8.896,"2022":9.413,"2021":10.551,"2020":11.189,"2019":9.191,"2018":9.272,"2017":9.22,"2016":9.3,"2015":9.46,"2014":9.7,"2013":9.23,"2012":8.99,"2011":8.91,"2010":9.09,"2009":8.96,"2008":9.57,"2007":9.56,"2006":9.67,"2005":11.01,"2004":10.83,"2003":11.92,"2002":11.59,"2001":12.46,"2000":13.58},"SAU":{"2025":3.038,"2024":3.518,"2023":4.008,"2022":5.589,"2021":6.621,"2020":7.66,"2019":5.636,"2018":6.029,"2017":5.89,"2016":5.6,"2015":5.6,"2014":5.877,"2013":5.6,"2012":5.622,"2011":5.77,"2010":5.55,"2009":5.377,"2008":5.085,"2007":5.734,"2006":6.254,"2005":6.051,"2004":5.822,"2003":5.563,"2002":5.265,"2001":4.618,"2000":4.57},"TUR":{"2025":8.52,"2024":8.8,"2023":9.388,"2022":10.465,"2021":11.969,"2020":13.148,"2019":13.73,"2018":10.956,"2017":10.919,"2016":10.899,"2015":10.304,"2014":9.901,"2013":9.713,"2012":9.21,"2011":9.789,"2010":11.879,"2009":14.026,"2008":10.965,"2007":10.285,"2006":10.227,"2005":10.636,"2004":10.838,"2003":10.542,"2002":10.358,"2001":8.381,"2000":6.495},"WLD":{"2025":4.792,"2024":4.806,"2023":4.85,"2022":5.234,"2021":6.045,"2020":6.588,"2019":5.588,"2018":5.759,"2017":5.898,"2016":5.971,"2015":5.998,"2014":5.957,"2013":6.099,"2012":6.152,"2011":6.149,"2010":6.281,"2009":6.41,"2008":5.824,"2007":5.775,"2006":5.974,"2005":6.224,"2004":6.33,"2003":6.484,"2002":6.412,"2001":6.19,"2000":6.111}}},{"code":"NY.GDP.PCAP.CD","name":"GDP per capita","unit":"US$","dp":0,"sub":"current US$","data":{"ARE":{"2025":53364.928,"2024":52879.848,"2023":49850.695,"2022":50759.758,"2021":44118.493,"2020":37991.738,"2019":45938.608,"2018":47135.347,"2017":43733.625,"2016":42721.113,"2015":44910.347,"2014":52725.23,"2013":53247.226,"2012":53141.626,"2011":51921.89,"2010":44795.284,"2009":37803.066,"2008":50054.17,"2007":45854.735,"2006":44342.603,"2005":38719.314,"2004":33376.688,"2003":29659.571,"2002":27753.581,"2001":27745.168,"2000":29865.529},"EGY":{"2025":3085.807,"2024":3338.474,"2023":3456.79,"2022":4233.308,"2021":3827.354,"2020":3511.114,"2019":2962.989,"2018":2484.703,"2017":2395.103,"2016":3270.629,"2015":3306.982,"2014":3133.391,"2013":3025.526,"2012":2996.068,"2011":2590.644,"2010":2455.082,"2009":2161.64,"2008":1896.216,"2007":1547.742,"2006":1298.979,"2005":1105.539,"2004":991.256,"2003":1031.276,"2002":1116.829,"2001":1295.137,"2000":1366.093},"JOR":{"2025":5347.777,"2024":5073.921,"2023":4906.235,"2022":4754.414,"2021":4581.72,"2020":4411.483,"2019":4557.793,"2018":4533.977,"2017":4449.346,"2016":4366.07,"2015":4441.619,"2014":4610.605,"2013":4739.023,"2012":4593.836,"2011":4363.428,"2010":4139.043,"2009":3845.344,"2008":3669.83,"2007":2506.206,"2006":2342.635,"2005":2087.871,"2004":1940.086,"2003":1775.676,"2002":1706.267,"2001":1632.295,"2000":1570.61},"MAR":{"2025":4713.424,"2024":4199.413,"2023":3828.86,"2022":3463.138,"2021":3785.936,"2020":3268.03,"2019":3508.098,"2018":3501.698,"2017":3296.527,"2016":3140.855,"2015":3146.248,"2014":3435.407,"2013":3379.743,"2012":3164.177,"2011":3301.989,"2010":3067.985,"2009":3119.589,"2008":3183.2,"2007":2755.586,"2006":2438.126,"2005":2242.988,"2004":2183.555,"2003":1941.873,"2002":1596.021,"2001":1506.245,"2000":1499.107},"SAU":{"2025":34445.015,"2024":35527.786,"2023":36156.856,"2022":38510.228,"2021":31920.765,"2020":24338.831,"2019":29566.793,"2018":29360.066,"2017":23929.291,"2016":22267.722,"2015":23256.155,"2014":27805.485,"2013":27865.466,"2012":28733.438,"2011":27126.75,"2010":22028.39,"2009":17718.391,"2008":22320.489,"2007":18596.15,"2006":17563.615,"2005":15975.747,"2004":13154.498,"2003":11487.22,"2002":10586.054,"2001":10805.311,"2000":11714.562},"TUR":{"2025":18664.258,"2024":15924.349,"2023":13375.095,"2022":10897.84,"2021":9981.764,"2020":8798.118,"2019":9395.234,"2018":9684.118,"2017":10756.388,"2016":10984.364,"2015":11064.649,"2014":12209.386,"2013":12635.557,"2012":11776.759,"2011":11373.636,"2010":10698.97,"2009":9076.925,"2008":10913.408,"2007":9766.917,"2006":7990.083,"2005":7331.854,"2004":5979.605,"2003":4649.637,"2002":3591.086,"2001":3052.226,"2000":4199.38},"WLD":{"2025":14436.913,"2024":13747.007,"2023":13330.393,"2022":12885.364,"2021":12483.357,"2020":11008.243,"2019":11425.398,"2018":11351.388,"2017":10788.817,"2016":10241.26,"2015":10193.59,"2014":10910.929,"2013":10757.964,"2012":10595.258,"2011":10494.959,"2010":9552.948,"2009":8825.601,"2008":9422.697,"2007":8682.931,"2006":7800.999,"2005":7287.877,"2004":6815.519,"2003":6128.24,"2002":5537.988,"2001":5402.825,"2000":5510.693}}},{"code":"BN.CAB.XOKA.GD.ZS","name":"Current account","unit":"%","dp":1,"sub":"% of GDP","data":{"ARE":{"2025":13.305,"2024":14.951,"2023":13.929},"EGY":{"2025":-3.815,"2024":-5.686,"2023":-3.173,"2022":-2.21,"2021":-4.382,"2020":-3.709,"2019":-3.208,"2018":-2.932,"2017":-3.197,"2016":-6.165,"2015":-5.235,"2014":-1.948,"2013":-1.225,"2012":-2.498,"2011":-2.324,"2010":-2.057,"2009":-1.771,"2008":-0.869,"2007":0.316,"2006":2.453,"2005":2.345,"2004":4.978,"2003":4.662,"2002":0.731,"2001":-0.402,"2000":-0.973},"JOR":{"2025":-4.988,"2024":-5.372,"2023":-3.345,"2022":-7.524,"2021":-7.269,"2020":-5.621,"2019":-1.589,"2018":-6.246,"2017":-9.647,"2016":-8.817,"2015":-8.185,"2014":-6.434,"2013":-9.252,"2012":-13.517,"2011":-9.056,"2010":-6.231,"2009":-4.527,"2008":-8.007,"2007":-16.801,"2006":-11.463,"2005":-18.041,"2004":0.343,"2003":11.755,"2002":5.231,"2001":-0.268,"2000":0.326},"MAR":{"2025":-2.476,"2024":-1.217,"2023":-1.044,"2022":-3.657,"2021":-2.358,"2020":-1.128,"2019":-3.418,"2018":-4.873,"2017":-3.102,"2016":-3.746,"2015":-1.957,"2014":-5.538,"2013":-6.777,"2012":-8.95,"2011":-7.267,"2010":-3.891,"2009":-4.915,"2008":-4.447,"2007":-0.14,"2006":1.86,"2005":1.511,"2004":1.466,"2003":2.726,"2002":3.137,"2001":3.676,"2000":-1.104},"SAU":{"2025":-2.57,"2024":-1.296,"2023":2.129,"2022":11.729,"2021":4.57,"2020":-4.517,"2019":3.645,"2018":7.899,"2017":1.225,"2016":-3.913,"2015":-7.938,"2014":9.865,"2013":18.325,"2012":22.848,"2011":23.882,"2010":13.542,"2009":5.884,"2008":27.831,"2007":24.548,"2006":27.445,"2005":27.07,"2004":20.069,"2003":12.997,"2002":6.262,"2001":5.08,"2000":7.554},"TUR":{"2025":-1.893,"2024":-0.957,"2023":-3.665,"2022":-5.039,"2021":-0.841,"2020":-4.229,"2019":1.935,"2018":-1.853,"2017":-4.068,"2016":-2.545,"2015":-2.467,"2014":-3.408,"2013":-5.127,"2012":-4.721,"2011":-8.814,"2010":-5.703,"2009":-1.737,"2008":-5.084,"2007":-5.392,"2006":-5.568,"2005":-4.127,"2004":-3.462,"2003":-2.395,"2002":-0.26,"2001":1.86,"2000":-3.611}}}],"gdp":{"EGY":{"2025":365.25,"2024":389.06,"2023":395.93,"2022":476.75,"2021":424.67,"2020":383.82,"2019":318.68,"2018":262.59,"2017":248.36,"2016":332.44,"2015":329.37,"2014":305.6,"2013":288.43,"2012":279.12,"2011":235.99,"2010":218.98,"2009":189.15,"2008":162.82,"2007":130.44,"2006":107.43,"2005":89.66,"2004":78.78,"2003":80.29,"2002":85.15,"2001":96.68,"2000":99.84},"MAR":{"2025":181.14,"2024":159.92,"2023":144.4,"2022":129.28,"2021":139.91,"2020":119.56,"2019":127.03,"2018":125.5,"2017":116.85,"2016":110.0,"2015":108.88,"2014":117.51,"2013":114.19,"2012":105.54,"2011":108.68,"2010":99.61,"2009":99.92,"2008":100.61,"2007":85.94,"2006":75.02,"2005":68.09,"2004":65.4,"2003":57.42,"2002":46.6,"2001":43.4,"2000":42.61},"TUR":{"2025":1602.86,"2024":1361.83,"2023":1141.24,"2022":926.1,"2021":839.94,"2020":733.63,"2019":775.85,"2018":788.36,"2017":863.87,"2016":870.82,"2015":865.46,"2014":942.34,"2013":962.17,"2012":885.33,"2011":844.19,"2010":782.55,"2009":653.89,"2008":775.42,"2007":685.23,"2006":559.67,"2005":508.31,"2004":410.16,"2003":315.39,"2002":240.78,"2001":202.2,"2000":274.75},"SAU":{"2025":1273.55,"2024":1254.14,"2023":1218.58,"2022":1239.08,"2021":982.66,"2020":767.95,"2019":888.89,"2018":886.56,"2017":741.27,"2016":689.28,"2015":693.41,"2014":787.15,"2013":769.76,"2012":751.92,"2011":680.66,"2010":528.21,"2009":429.1,"2008":519.8,"2007":415.96,"2006":376.9,"2005":328.46,"2004":258.74,"2003":215.81,"2002":189.61,"2001":184.14,"2000":189.51},"JOR":{"2025":61.61,"2024":58.62,"2023":56.12,"2022":53.52,"2021":50.7,"2020":47.93,"2019":48.64,"2018":47.44,"2017":45.54,"2016":43.69,"2015":42.39,"2014":40.54,"2013":37.87,"2012":34.85,"2011":32.64,"2010":30.2,"2009":27.46,"2008":25.65,"2007":17.11,"2006":15.06,"2005":12.59,"2004":11.41,"2003":10.2,"2002":9.58,"2001":8.98,"2000":8.46},"ARE":{"2025":614.4,"2024":580.96,"2023":522.62,"2022":511.4,"2021":422.44,"2020":357.16,"2019":433.93,"2018":440.56,"2017":403.37,"2016":381.72,"2015":381.97,"2014":424.94,"2013":409.63,"2012":392.79,"2011":368.88,"2010":307.74,"2009":253.55,"2008":315.47,"2007":257.92,"2006":222.12,"2005":180.62,"2004":147.82,"2003":124.35,"2002":109.82,"2001":103.31,"2000":104.34}},"meta":{"source":"World Bank Open Data \u2014 World Development Indicators","licence":"CC BY 4.0","url":"https://data.worldbank.org","retrieved":"28 December 2026"}};</script>
+<script>
+var D = window.__DATA__;
+var COL = ['#3F6B3A','#C08A2E','#B4552D','#2E4A5E','#7A8B5E','#8C6A3F','#9AA3A8'];
+var st = {ind:0, cs:{}, y0:D.years[0], y1:D.years[D.years.length-1], focus:'EGY'};
+D.countries.forEach(function(c){ st.cs[c.code]=true; });
+(function(){ var q=new URLSearchParams(location.search);
+  if(q.get('ind')) st.ind=Math.max(0,Math.min(4,parseInt(q.get('ind'),10)||0));
+  if(q.get('focus')) st.focus=q.get('focus');
+  if(q.get('cs')){ var k=q.get('cs').split(','); D.countries.forEach(function(c){ st.cs[c.code]=k.indexOf(c.code)>=0; }); }
+  if(q.get('y0')) st.y0=parseInt(q.get('y0'),10);
+  if(q.get('y1')) st.y1=parseInt(q.get('y1'),10);
+})();
+function $(id){ return document.getElementById(id); }
+function Y(){ return D.years.filter(function(y){ return y>=st.y0 && y<=st.y1; }); }
+function ser(ic, code){ var d=D.indicators[ic].data[code]||{}; return Y().map(function(y){ var v=d[String(y)]; return v===undefined?null:v; }); }
+function last(ic, code){ var d=D.indicators[ic].data[code]||{}, ys=Y();
+  for(var i=ys.length-1;i>=0;i--){ var v=d[String(ys[i])]; if(v!==undefined) return {v:v,y:ys[i]}; } return null; }
+function first(ic, code){ var d=D.indicators[ic].data[code]||{}, ys=Y();
+  for(var i=0;i<ys.length;i++){ var v=d[String(ys[i])]; if(v!==undefined) return {v:v,y:ys[i]}; } return null; }
+function f(ic, v){ var I=D.indicators[ic]; return (v===null||v===undefined)?'—':K.fmt(v,I.dp); }
+function unit(ic){ return D.indicators[ic].unit==='%' ? '%' : 'US$'; }
+function build(){
+  var tabs=$('tabs');
+  D.indicators.forEach(function(I,i){
+    var b=document.createElement('button'); b.className='tab'+(i===st.ind?' on':''); b.textContent=I.name; b.dataset.i=i;
+    b.onclick=function(){ st.ind=i; Array.prototype.forEach.call(tabs.children,function(c,j){ c.classList.toggle('on', j===i); }); render(); };
+    tabs.appendChild(b);
+  });
+  D.countries.forEach(function(c){
+    var b=document.createElement('button'); b.className='chip'+(st.cs[c.code]?' on':''); b.textContent=c.name; b.dataset.c=c.code;
+    b.onclick=function(){ st.cs[c.code]=!st.cs[c.code]; b.classList.toggle('on', st.cs[c.code]); render(); };
+    $('chips').appendChild(b);
+  });
+}
+function render(){
+  var ys=Y(), I=D.indicators[st.ind];
+  var focusName = D.countries.filter(function(c){return c.code===st.focus;})[0].name;
+
+  var plates=[st.ind,(st.ind+1)%5,(st.ind+2)%5,(st.ind+3)%5];
+  var ph='';
+  plates.forEach(function(i,k){
+    var lv=last(i, st.focus), fv=first(i, st.focus);
+    var d = (lv&&fv&&lv.y!==fv.y) ? lv.v-fv.v : null;
+    var col = [ 'var(--green)','var(--ochre)','var(--rust)','var(--slate)' ][k];
+    ph += '<div class="plate" style="--c:'+col+'"><div class="pl"><span>'+D.indicators[i].name+' · '+focusName+'</span><em>FN-0'+(k+1)+'</em></div>'+
+      '<div class="pv">'+(lv?f(i,lv.v):'—')+'<small>'+(unit(i)==='%'?'%':'US$')+'</small></div>'+
+      '<div class="ps">'+(lv?lv.y:'')+' · <b>'+(d===null?'—':(d>0?'+':'')+f(i,d))+'</b> vs '+(fv?fv.y:'')+'</div></div>';
+  });
+  $('plates').innerHTML=ph;
+
+  var fv=first(st.ind, st.focus), lv=last(st.ind, st.focus);
+  var steps=[];
+  if(fv && lv && lv.y>fv.y){
+    steps.push({label: String(fv.y), value: fv.v, kind:'total'});
+    var yrs=ys.filter(function(y){ return y>fv.y && y<=lv.y; });
+    var chunk=Math.ceil(yrs.length/5)||1;
+    var dd=D.indicators[st.ind].data[st.focus]||{};
+    for(var i=0;i<yrs.length;i+=chunk){
+      var seg=yrs.slice(i,i+chunk), a=null, b=null;
+      for(var j=0;j<seg.length;j++){ if(dd[String(seg[j])]!==undefined){ if(a===null) a=dd[String(seg[j])]; b=dd[String(seg[j])]; } }
+      if(a!==null && b!==null) steps.push({label: String(seg[0])+'–'+String(seg[seg.length-1]), value: b-a, kind:'delta'});
+    }
+    steps.push({label: String(lv.y), value: lv.v, kind:'total'});
+  }
+  $('tWf').innerHTML = I.name + ' bridge <span>'+focusName+'</span>';
+  K.waterfall($('cWf'), {steps: steps, fmt:function(v){ return K.fmt(v, I.dp); },
+    totalColor:'#2E4A5E', up:'#3F6B3A', down:'#B4552D'});
+
+  var lg='';
+  var series=[], picks = D.countries.filter(function(c){ return st.cs[c.code] && D.gdp[c.code]; });
+  picks.forEach(function(c,i){
+    lg += '<span><i style="background:'+COL[i%COL.length]+'"></i>'+c.name+'</span>';
+    series.push({name:c.name, color:COL[i%COL.length], raw: ys.map(function(y){ return D.gdp[c.code][String(y)]||0; })});
+  });
+  series.forEach(function(s2,i){ s2.values = s2.raw.map(function(v,y){
+    var t=0; series.forEach(function(z){ t+=z.raw[y]; }); return t? v/t*100 : 0; }); });
+  $('lg').innerHTML=lg;
+  K.stackedArea($('cArea'), {x: ys.map(function(y){ return String(y); }), series: series,
+    yFmt:function(v){ return K.fmt(v,0)+'%'; }, xEvery: Math.ceil(ys.length/7)});
+
+  var rows = D.countries.filter(function(c){ return st.cs[c.code]; }).map(function(c){
+    var lv2=last(st.ind, c.code); return lv2 ? {label:c.name, value:lv2.v} : null;
+  }).filter(Boolean).sort(function(a,b){ return b.value-a.value; });
+  $('tBar').innerHTML = 'Latest ' + I.name + ' <span>'+(lv?lv.y:'')+'</span>';
+  K.bars($('cBar'), {rows: rows.map(function(r){ r.color = (r.label===focusName) ? '#3F6B3A' : '#2E4A5E'; return r; }),
+    valueFmt:function(v){ return f(st.ind, v); }, barMax:26, labelW:80, labelMax:14, rx:0, inside:true, margin:{l:80,r:10,t:6,b:20}});
+
+  var th = '<tr><th>Country</th><th>'+I.name+'</th><th>Δ '+ys[0]+'–'+ys[ys.length-1]+'</th><th>Series</th><th>vs best</th><th>Rank</th></tr>';
+  var best = rows.length?rows[0].value:1;
+  var body='';
+  var vals = rows.map(function(r){ return r.value; });
+  D.countries.filter(function(c){ return st.cs[c.code]; }).forEach(function(c){
+    var lv3=last(st.ind,c.code), fv3=first(st.ind,c.code), s=ser(st.ind,c.code);
+    var d=(lv3&&fv3&&lv3.y!==fv3.y)?lv3.v-fv3.v:null;
+    var pct = best? Math.max(0,Math.min(1,(lv3?lv3.v:0)/best)) : 0;
+    var rank = vals.indexOf(lv3?lv3.v:-1)+1;
+    var filled = Math.max(1, 6-Math.min(5,rank||5));
+    var dots=''; for(var k=1;k<=5;k++){ dots += '<span style="color:'+(k<=filled?'#2E4A5E':'#D8CFBC')+'">■</span>'; }
+    body += '<tr><td>'+c.name+'</td><td><b>'+(lv3?f(st.ind,lv3.v):'—')+'</b></td>'+
+      '<td style="color:'+(d>0?'#3F6B3A':(d<0?'#B4552D':'#8A8071'))+'">'+(d===null?'—':(d>0?'+':'')+f(st.ind,d))+'</td>'+
+      '<td><div class="spark" id="spk_'+c.code+'"></div></td>'+
+      '<td><span class="mini"><b style="width:'+(pct*100).toFixed(0)+'%"></b></span></td>'+
+      '<td class="dots">'+dots+'</td></tr>';
+  });
+  $('tbl').innerHTML = th + body;
+  D.countries.filter(function(c){ return st.cs[c.code]; }).forEach(function(c){
+    K.spark($('spk_'+c.code), {values: ser(st.ind, c.code), color:'#2E4A5E', width:1.4, dot:2, area:false});
+  });
+}
+build(); render();
+window.addEventListener('load', function(){
+  document.body.setAttribute('data-metrics', JSON.stringify({sw:document.documentElement.scrollWidth, sh:document.documentElement.scrollHeight, iw:window.innerWidth, ih:window.innerHeight}));
+});
+</script></body></html>
