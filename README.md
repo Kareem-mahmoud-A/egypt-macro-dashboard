@@ -15,22 +15,14 @@ Visual preset: warm paper, hairline rules, small-caps labels, serif figures, for
 - **Source:** World Bank Open Data, World Development Indicators API — <https://data.worldbank.org>
 - **Licence:** CC BY 4.0 (attribution required, redistribution and commercial use permitted)
 - **Retrieved:** 28 December 2026
-- **Files:** `raw/*.json` are the untouched API responses (one per indicator, `date=2000:2025`).
+- **Files:** `raw/*.json` are the untouched API responses (one per indicator, `date=2000:2025`),
+  not committed in this repository.
 - **Caveats:** `WLD` is the World Bank's world aggregate, not a country, and is labelled as such
   everywhere it appears. 2025 values are the latest published figures and may still be revised.
   Missing years are gaps, not zeros.
 
 ## Build
 
-`python3 build.py` reads `raw/*.json`, writes `index.html` (single file, data embedded, no network
-calls at view time). Charts are hand-built SVG from `../_kit/kit.js`; there are no chart libraries
-and no external requests.
-
-## Checks run
-
-`python3 test.py` recomputes every figure from `raw/*.json` and compares it with the rendered DOM
-in headless Chrome, across three filter states (default; `?ind=1&cs=EGY,MAR,TUR`;
-`?ind=3&y0=2010&y1=2020`). 29 assertions, 0 failures: KPI plate values and deltas, one waterfall
-bar and label per period step, six stacked area bands, ranked bars with inside value labels,
-ledger rows with matching value/delta and one inline sparkline each, plus a horizontal-overflow
-check at 1440x900 and 390x844.
+`index.html` is the published output: a single file with the data embedded, no network at view time.
+The generator and the verification script that produced it are not in this repository, so the page
+cannot be rebuilt and the assertion count recorded when it was built cannot be reproduced here.
